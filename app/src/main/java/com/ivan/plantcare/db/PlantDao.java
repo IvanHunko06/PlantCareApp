@@ -70,6 +70,10 @@ public class PlantDao {
         cv.put(COL_LAST_WATERED, timestamp);
         db.update(TABLE_NAME, cv, COL_ID + " = ?", new String[]{String.valueOf(plantId)});
     }
+    public void delete(int plantId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.delete(TABLE_NAME, COL_ID + " = ?", new String[]{String.valueOf(plantId)});
+    }
 
     private Plant mapCursorToPlant(Cursor cursor) {
         return new Plant(

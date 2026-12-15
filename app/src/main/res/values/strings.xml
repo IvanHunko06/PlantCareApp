@@ -26,6 +26,14 @@
     <string name="cb_already_watered">Уже полито сегодня</string>
     <string name="btn_save_plant">Сохранить растение</string>
 
+    <!-- Контекстное меню и удаление на главном экране -->
+    <string name="menu_view_details">Просмотреть</string>
+    <string name="menu_delete">Удалить</string>
+    <string name="dialog_delete_plant_title">Удаление растения</string>
+    <string name="dialog_delete_plant_msg">Удалить «%1$s» и всю историю его ухода?</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="toast_plant_deleted">Растение удалено</string>
+
 
     <!-- Валидация и логи -->
     <string name="err_empty_name">Введите название растения</string>
@@ -33,4 +41,14 @@
     <string name="action_added">Добавление</string>
     <string name="note_plant_added">Растение добавлено (%1$s)</string>
     <string name="toast_plant_saved">Растение сохранено!</string>
+
+    <!-- Экран детальной информации и журнала ухода -->
+    <string name="btn_water_now">💧 Полить сейчас</string>
+    <string name="title_care_log">Журнал ухода</string>
+    <string name="hint_care_action">Что сделано? (удобрение, пересадка…)</string>
+    <string name="btn_record_care">Записать</string>
+    <string name="err_empty_care_action">Введите описание действия</string>
+    <string name="toast_plant_watered">Растение полито!</string>
+    <string name="toast_care_log_added">Запись добавлена</string>
+    <string name="dialog_delete_log_title">Удалить запись?</string>
 </resources>
