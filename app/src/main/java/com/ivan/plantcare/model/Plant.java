@@ -1,5 +1,9 @@
 package com.ivan.plantcare.model;
 
+import android.content.Context;
+
+import com.ivan.plantcare.R;
+
 import java.util.concurrent.TimeUnit;
 
 public class Plant {
@@ -45,6 +49,16 @@ public class Plant {
 
         int percent = (int) (100 - (elapsedMillis * 100 / totalIntervalMillis));
         return Math.max(0, Math.min(100, percent));
+    }
+    public String getStatusText(Context context){
+        int daysLeft = getDaysLeft();
+        if (daysLeft > 0) {
+            return context.getString(R.string.status_water_in_days, daysLeft);
+        } else if (daysLeft == 0) {
+            return context.getString(R.string.status_water_today);
+        } else {
+            return context.getString(R.string.status_overdue_days, Math.abs(daysLeft));
+        }
     }
 
     public int getId() { return id; }

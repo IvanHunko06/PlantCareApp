@@ -1,3 +1,36 @@
 <resources>
     <string name="app_name">Plant Care</string>
+
+    <string name="action_watering">Полив</string>
+    <string name="note_planned_watering">Плановый полив</string>
+
+    <!-- Главный экран -->
+    <string name="summary_need_water">Требуют полива: %1$d из %2$d</string>
+    <string name="btn_export">В файл</string>
+    <string name="btn_add_plant">+ Добавить растение</string>
+    <string name="btn_water_quick">💧 Полить</string>
+    <string name="toast_watered">%1$s: полито!</string>
+
+    <!-- Статусы полива -->
+    <string name="status_water_in_days">Полив через %1$d дн.</string>
+    <string name="status_water_today">Полить сегодня!</string>
+    <string name="status_overdue_days">Просрочено на %1$d дн.!</string>
+
+    <!-- Экран добавления растения -->
+    <string name="title_add_plant">Новое растение</string>
+    <string name="label_plant_name">Название растения</string>
+    <string name="hint_plant_name">Например: Монстера</string>
+    <string name="label_plant_location">Где находится (комната / место)</string>
+    <string name="hint_plant_location">Например: Кухня, подоконник</string>
+    <string name="label_watering_interval_days">Интервал полива: раз в %1$d дн.</string>
+    <string name="cb_already_watered">Уже полито сегодня</string>
+    <string name="btn_save_plant">Сохранить растение</string>
+
+
+    <!-- Валидация и логи -->
+    <string name="err_empty_name">Введите название растения</string>
+    <string name="err_empty_location">Укажите местоположение</string>
+    <string name="action_added">Добавление</string>
+    <string name="note_plant_added">Растение добавлено (%1$s)</string>
+    <string name="toast_plant_saved">Растение сохранено!</string>
 </resources>

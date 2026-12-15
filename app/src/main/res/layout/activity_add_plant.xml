@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_add_plant"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Название растения -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_plant_name"
+            android:textSize="14sp"
+            android:textColor="#424242" />
+
+        <EditText
+            android:id="@+id/etPlantName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:paddingHorizontal="12dp"
+            android:background="@android:color/white"
+            android:hint="@string/hint_plant_name"
+            android:inputType="textCapSentences"
+            android:maxLines="1" />
+
+        <!-- Местоположение (простая строка) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_plant_location"
+            android:textSize="14sp"
+            android:textColor="#424242" />
+
+        <EditText
+            android:id="@+id/etPlantLocation"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:paddingHorizontal="12dp"
+            android:background="@android:color/white"
+            android:hint="@string/hint_plant_location"
+            android:inputType="textCapSentences"
+            android:maxLines="1" />
+
+        <!-- Интервал полива (ползунок от 1 до 30 дней) -->
+        <TextView
+            android:id="@+id/tvIntervalLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_watering_interval_days"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#424242" />
+
+        <SeekBar
+            android:id="@+id/sbWateringInterval"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"
+            android:max="29"
+            android:progress="4" />
+
+        <!-- Чекбокс начального статуса -->
+        <CheckBox
+            android:id="@+id/cbAlreadyWatered"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:checked="true"
+            android:text="@string/cb_already_watered"
+            android:textSize="15sp" />
+
+        <!-- Кнопка сохранения -->
+        <Button
+            android:id="@+id/btnSavePlant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_save_plant"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</ScrollView>
