@@ -11,6 +11,7 @@
         android:padding="20dp">
 
         <TextView
+            android:id="@+id/tvAddPlantTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/title_add_plant"
@@ -34,7 +35,7 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
             android:paddingHorizontal="12dp"
-            android:background="@android:color/white"
+            android:background="@color/bg_card"
             android:hint="@string/hint_plant_name"
             android:inputType="textCapSentences"
             android:maxLines="1" />

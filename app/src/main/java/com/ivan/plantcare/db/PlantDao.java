@@ -75,6 +75,21 @@ public class PlantDao {
         db.delete(TABLE_NAME, COL_ID + " = ?", new String[]{String.valueOf(plantId)});
     }
 
+    public int update(Plant plant) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(COL_NAME, plant.getName());
+        cv.put(COL_LOCATION, plant.getLocation());
+        cv.put(COL_INTERVAL, plant.getWateringIntervalDays());
+
+        return db.update(
+                TABLE_NAME,
+                cv,
+                PlantContract.PlantEntry.COL_ID + " = ?",
+                new String[]{String.valueOf(plant.getId())}
+        );
+    }
+
     private Plant mapCursorToPlant(Cursor cursor) {
         return new Plant(
                 cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),

@@ -18,6 +18,7 @@
 
     <!-- Экран добавления растения -->
     <string name="title_add_plant">Новое растение</string>
+    <string name="title_edit_plant">Редактирование растения</string>
     <string name="label_plant_name">Название растения</string>
     <string name="hint_plant_name">Например: Монстера</string>
     <string name="label_plant_location">Где находится (комната / место)</string>
@@ -29,6 +30,7 @@
     <!-- Контекстное меню и удаление на главном экране -->
     <string name="menu_view_details">Просмотреть</string>
     <string name="menu_delete">Удалить</string>
+    <string name="menu_edit">Редактировать</string>
     <string name="dialog_delete_plant_title">Удаление растения</string>
     <string name="dialog_delete_plant_msg">Удалить «%1$s» и всю историю его ухода?</string>
     <string name="btn_cancel">Отмена</string>

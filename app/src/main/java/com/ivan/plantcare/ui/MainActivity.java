@@ -115,6 +115,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static final int MENU_VIEW_DETAILS = 1;
     private static final int MENU_DELETE_PLANT = 2;
+    private static final int MENU_EDIT_PLANT = 3;
     @Override
     public void onCreateContextMenu(android.view.ContextMenu menu, View v, android.view.ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
@@ -125,7 +126,8 @@ public class MainActivity extends AppCompatActivity {
 
             menu.setHeaderTitle(selectedPlant.getName());
             menu.add(0, MENU_VIEW_DETAILS, 0, R.string.menu_view_details);
-            menu.add(0, MENU_DELETE_PLANT, 1, R.string.menu_delete);
+            menu.add(0, MENU_EDIT_PLANT, 1, R.string.menu_edit);
+            menu.add(0, MENU_DELETE_PLANT, 2, R.string.menu_delete);
         }
     }
 
@@ -144,12 +146,21 @@ public class MainActivity extends AppCompatActivity {
             confirmAndDeletePlant(selectedPlant);
             return true;
         }
+        else if(item.getItemId() == MENU_EDIT_PLANT){
+            editPlantUi(selectedPlant);
+            return true;
+        }
         return super.onContextItemSelected(item);
     }
 
     private void openPlantDetails(Plant plant) {
         Intent intent = new Intent(MainActivity.this, PlantDetailsActivity.class);
         intent.putExtra(PlantDetailsActivity.PLANT_ID, plant.getId());
+        startActivity(intent);
+    }
+    private void editPlantUi(Plant plant){
+        Intent intent = new Intent(MainActivity.this, AddPlantActivity.class);
+        intent.putExtra(AddPlantActivity.EDITING_PLANT, plant.getId());
         startActivity(intent);
     }
     private void confirmAndDeletePlant(Plant plant) {
