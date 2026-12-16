@@ -1,6 +1,5 @@
 package com.ivan.plantcare.ui;
 
-import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -13,10 +12,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.ivan.plantcare.R;
 import com.ivan.plantcare.adapter.CareLogAdapter;
@@ -32,7 +28,6 @@ import java.util.List;
 public class PlantDetailsActivity extends AppCompatActivity {
     public static final String PLANT_ID = "PLANT_ID";
     private int plantId;
-    private Plant currentPlant;
 
     private PlantDao plantDao;
     private CareLogDao careLogDao;
@@ -44,7 +39,6 @@ public class PlantDetailsActivity extends AppCompatActivity {
     private TextView tvStatus;
     private ProgressBar pbMoisture;
     private EditText etCareInput;
-    private ListView lvCareLogs;
 
 
     @Override
@@ -68,7 +62,7 @@ public class PlantDetailsActivity extends AppCompatActivity {
         tvStatus = findViewById(R.id.tvDetailStatus);
         pbMoisture = findViewById(R.id.pbDetailMoisture);
         etCareInput = findViewById(R.id.etCareActionInput);
-        lvCareLogs = findViewById(R.id.lvCareLogs);
+        ListView lvCareLogs = findViewById(R.id.lvCareLogs);
 
         Button btnWater = findViewById(R.id.btnDetailWater);
         Button btnAddLog = findViewById(R.id.btnAddCareLog);
@@ -96,7 +90,7 @@ public class PlantDetailsActivity extends AppCompatActivity {
     }
 
     private void loadPlantAndLogs(){
-        currentPlant = plantDao.getById(plantId);
+        Plant currentPlant = plantDao.getById(plantId);
         if (currentPlant == null) {
             finish();
             return;

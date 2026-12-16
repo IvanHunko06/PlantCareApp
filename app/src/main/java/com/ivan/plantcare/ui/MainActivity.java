@@ -2,6 +2,7 @@ package com.ivan.plantcare.ui;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -11,6 +12,8 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 
@@ -22,8 +25,13 @@ import com.ivan.plantcare.db.PlantDao;
 import com.ivan.plantcare.model.CareLog;
 import com.ivan.plantcare.model.Plant;
 
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     private PlantDao plantDao;
@@ -31,6 +39,13 @@ public class MainActivity extends AppCompatActivity {
     private PlantAdapter adapter;
 
     private TextView tvSummary;
+
+    private final ActivityResultLauncher<String> exportLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("text/plain"), uri -> {
+                if (uri != null) {
+                    writeReportToUri(uri);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,6 +68,12 @@ public class MainActivity extends AppCompatActivity {
         btnAddPlant.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AddPlantActivity.class);
             startActivity(intent);
+        });
+
+        btnExport.setOnClickListener(v -> {
+            String fileName = "PlantCare_Report_" +
+                    new SimpleDateFormat("yyyyMMdd_HHmm", Locale.getDefault()).format(new Date()) + ".txt";
+            exportLauncher.launch(fileName);
         });
     }
     @Override
@@ -144,5 +165,50 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+    private void writeReportToUri(Uri uri) {
+        List<Plant> allPlants = plantDao.getAll();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault());
 
+        StringBuilder sb = new StringBuilder();
+        sb.append(getString(R.string.report_header)).append("\n");
+        sb.append(getString(R.string.report_export_date, sdf.format(new Date()))).append("\n");
+        sb.append(getString(R.string.report_total_plants, allPlants.size())).append("\n\n");
+
+        for (Plant p : allPlants) {
+            sb.append("----------------------------------------\n");
+            sb.append(getString(R.string.report_plant_name, p.getName())).append("\n");
+            sb.append(getString(R.string.report_plant_location, p.getLocation())).append("\n");
+            sb.append(getString(R.string.report_plant_interval, p.getWateringIntervalDays())).append("\n");
+            sb.append(getString(R.string.report_plant_status, p.getStatusText(this), p.getMoisturePercent())).append("\n");
+
+            List<CareLog> logs = careLogDao.getByPlantId(p.getId());
+            sb.append(getString(R.string.report_logs_header, logs.size())).append("\n");
+
+            if (logs.isEmpty()) {
+                sb.append(getString(R.string.report_logs_empty)).append("\n");
+            } else {
+                for (CareLog log : logs) {
+                    String dateStr = sdf.format(new Date(log.getCreatedAt()));
+                    String note = log.getNote();
+
+                    if (note != null && !note.trim().isEmpty()) {
+                        sb.append(getString(R.string.report_log_item_with_note, dateStr, log.getActionType(), note));
+                    } else {
+                        sb.append(getString(R.string.report_log_item, dateStr, log.getActionType()));
+                    }
+                    sb.append("\n");
+                }
+            }
+            sb.append("\n");
+        }
+
+        try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+            if (os != null) {
+                os.write(sb.toString().getBytes(StandardCharsets.UTF_8));
+                Toast.makeText(this, R.string.toast_export_success, Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.toast_export_error, Toast.LENGTH_SHORT).show();
+        }
+    }
 }
