@@ -51,4 +51,19 @@
     <string name="toast_plant_watered">Растение полито!</string>
     <string name="toast_care_log_added">Запись добавлена</string>
     <string name="dialog_delete_log_title">Удалить запись?</string>
+
+    <!-- Экспорт отчета -->
+    <string name="report_header">=== ОТЧЕТ ПО УХОДУ ЗА РАСТЕНИЯМИ ===</string>
+    <string name="report_export_date">Дата выгрузки: %1$s</string>
+    <string name="report_total_plants">Всего растений: %1$d</string>
+    <string name="report_plant_name">Растение: %1$s</string>
+    <string name="report_plant_location">Местоположение: %1$s</string>
+    <string name="report_plant_interval">Интервал полива: раз в %1$d дн.</string>
+    <string name="report_plant_status">Статус: %1$s (влажность %2$d%%)</string>
+    <string name="report_logs_header">История ухода (%1$d):</string>
+    <string name="report_logs_empty">  - Записей пока нет</string>
+    <string name="report_log_item">  * [%1$s] %2$s</string>
+    <string name="report_log_item_with_note">  * [%1$s] %2$s — %3$s</string>
+    <string name="toast_export_success">Отчет успешно сохранен!</string>
+    <string name="toast_export_error">Ошибка при сохранении файла</string>
 </resources>

@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#F5F5F5">
+    android:background="@color/bg_screen">
 
     <!-- Верхняя карточка со сводкой -->
     <LinearLayout
@@ -13,7 +13,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="12dp"
-        android:background="#2E7D32">
+        android:background="@color/bg_header">
 
         <TextView
             android:id="@+id/tvSummary"
@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/summary_need_water"
-            android:textColor="@android:color/white"
+            android:textColor="@color/text_on_header"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -32,8 +32,6 @@
             android:text="@string/btn_export"
             android:textSize="12sp" />
     </LinearLayout>
-
-    <!-- Выпадающий список для фильтрации -->
 
     <!-- Сам список растений (занимает всё оставшееся место по высоте) -->
     <ListView

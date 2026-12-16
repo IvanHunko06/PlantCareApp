@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#F5F5F5">
+    android:background="@color/bg_screen">
 
     <!-- Карточка паспорта растения -->
     <LinearLayout
@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp"
-        android:background="@android:color/white">
+        android:background="@color/bg_card">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -28,7 +28,7 @@
                 android:text="Монстера"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="#212121" />
+                android:textColor="@color/text_primary" />
 
             <TextView
                 android:id="@+id/tvDetailLocation"
@@ -36,10 +36,10 @@
                 android:layout_height="wrap_content"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="4dp"
-                android:background="#E8F5E9"
+                android:background="@color/badge_bg"
                 android:text="Кухня"
                 android:textSize="13sp"
-                android:textColor="#2E7D32" />
+                android:textColor="@color/badge_text" />
         </LinearLayout>
 
         <TextView
@@ -49,7 +49,7 @@
             android:layout_marginTop="8dp"
             android:text="Интервал полива: раз в 5 дн."
             android:textSize="14sp"
-            android:textColor="#616161" />
+            android:textColor="@color/text_secondary" />
 
         <TextView
             android:id="@+id/tvDetailStatus"
@@ -85,7 +85,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="6dp"
         android:text="@string/title_care_log"
-        android:textColor="#212121"
+        android:textColor="@color/text_primary"
         android:textSize="17sp"
         android:textStyle="bold" />
 
@@ -101,8 +101,10 @@
             android:layout_height="48dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:background="@android:color/white"
+            android:background="@color/bg_card"
             android:hint="@string/hint_care_action"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
             android:inputType="textCapSentences"
             android:maxLines="1"
             android:paddingHorizontal="12dp" />
@@ -121,6 +123,6 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="10dp"
-        android:background="@android:color/white" />
+        android:background="@color/bg_card" />
 
 </LinearLayout>

@@ -18,7 +18,7 @@
             android:text="Полив"
             android:textStyle="bold"
             android:textSize="15sp"
-            android:textColor="#1976D2" />
+            android:textColor="@color/text_accent" />
 
         <TextView
             android:id="@+id/tvLogDate"
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:text="15.12.2026 18:30"
             android:textSize="12sp"
-            android:textColor="#757575" />
+            android:textColor="@color/text_secondary" />
     </LinearLayout>
 
     <TextView
@@ -36,6 +36,6 @@
         android:layout_marginTop="4dp"
         android:text="Плановый полив"
         android:textSize="14sp"
-        android:textColor="#424242" />
+        android:textColor="@color/text_primary" />
 
 </LinearLayout>
