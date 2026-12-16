@@ -89,6 +89,12 @@ public class PlantDetailsActivity extends AppCompatActivity {
         loadPlantAndLogs();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadPlantAndLogs();
+    }
+
     private void loadPlantAndLogs(){
         Plant currentPlant = plantDao.getById(plantId);
         if (currentPlant == null) {
