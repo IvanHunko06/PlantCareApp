@@ -1,55 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.fragment.app.FragmentContainerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fragment_container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@color/bg_screen">
-
-    <!-- Верхняя карточка со сводкой -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="12dp"
-        android:background="@color/bg_header">
-
-        <TextView
-            android:id="@+id/tvSummary"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/summary_need_water"
-            android:textColor="@color/text_on_header"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnExport"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_export"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <!-- Сам список растений (занимает всё оставшееся место по высоте) -->
-    <ListView
-        android:id="@+id/lvPlants"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:dividerHeight="8dp"
-        android:divider="@android:color/transparent" />
-
-    <!-- Кнопка добавления нового растения -->
-    <Button
-        android:id="@+id/btnAddPlant"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/btn_add_plant"
-        android:textSize="16sp" />
-
-</LinearLayout>
+    android:layout_height="match_parent" />

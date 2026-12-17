@@ -4,6 +4,9 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -11,8 +14,9 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.WindowCompat;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.ivan.plantcare.R;
 import com.ivan.plantcare.adapter.CareLogAdapter;
@@ -25,8 +29,8 @@ import com.ivan.plantcare.model.Plant;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlantDetailsActivity extends AppCompatActivity {
-    public static final String PLANT_ID = "PLANT_ID";
+public class PlantDetailsFragment extends Fragment {
+    public static final String ARG_PLANT_ID = "PLANT_ID";
     private int plantId;
 
     private PlantDao plantDao;
@@ -40,46 +44,53 @@ public class PlantDetailsActivity extends AppCompatActivity {
     private ProgressBar pbMoisture;
     private EditText etCareInput;
 
+    public static PlantDetailsFragment newInstance(int plantId) {
+        PlantDetailsFragment fragment = new PlantDetailsFragment();
+        Bundle args = new Bundle();
+        args.putInt(ARG_PLANT_ID, plantId);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_plant_details, container, false);
+    }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_plant_details);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
-        plantId = getIntent().getIntExtra(PLANT_ID, -1);
-        if (plantId == -1) {
-            finish();
-            return;
-        }
+        plantId = getArguments() != null ? getArguments().getInt(ARG_PLANT_ID, -1) : -1;
+        plantDao = new PlantDao(requireContext());
+        careLogDao = new CareLogDao(requireContext());
 
-        plantDao = new PlantDao(this);
-        careLogDao = new CareLogDao(this);
+        tvName = view.findViewById(R.id.tvDetailName);
+        tvLocation = view.findViewById(R.id.tvDetailLocation);
+        tvInterval = view.findViewById(R.id.tvDetailInterval);
+        tvStatus = view.findViewById(R.id.tvDetailStatus);
+        pbMoisture = view.findViewById(R.id.pbDetailMoisture);
+        etCareInput = view.findViewById(R.id.etCareActionInput);
+        ListView lvCareLogs = view.findViewById(R.id.lvCareLogs);
 
-        tvName = findViewById(R.id.tvDetailName);
-        tvLocation = findViewById(R.id.tvDetailLocation);
-        tvInterval = findViewById(R.id.tvDetailInterval);
-        tvStatus = findViewById(R.id.tvDetailStatus);
-        pbMoisture = findViewById(R.id.pbDetailMoisture);
-        etCareInput = findViewById(R.id.etCareActionInput);
-        ListView lvCareLogs = findViewById(R.id.lvCareLogs);
+        Button btnWater = view.findViewById(R.id.btnDetailWater);
+        Button btnAddLog = view.findViewById(R.id.btnAddCareLog);
 
-        Button btnWater = findViewById(R.id.btnDetailWater);
-        Button btnAddLog = findViewById(R.id.btnAddCareLog);
-
-        logAdapter = new CareLogAdapter(this, new ArrayList<>());
+        logAdapter = new CareLogAdapter(requireContext(), new ArrayList<>());
         lvCareLogs.setAdapter(logAdapter);
 
         btnWater.setOnClickListener(v -> {
             long now = System.currentTimeMillis();
             String action = getString(R.string.action_watering);
             String note = getString(R.string.note_planned_watering);
-            DbHelper.getInstance(this).runInTransaction(() -> {
+            DbHelper.getInstance(requireContext()).runInTransaction(() -> {
                 plantDao.updateLastWatered(plantId, now);
                 careLogDao.insert(new CareLog(plantId, action, note, now));
             });
 
-            Toast.makeText(this, getString(R.string.toast_plant_watered),Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), getString(R.string.toast_plant_watered),Toast.LENGTH_SHORT).show();
             loadPlantAndLogs();
         });
 
@@ -89,8 +100,9 @@ public class PlantDetailsActivity extends AppCompatActivity {
         loadPlantAndLogs();
     }
 
+
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
         loadPlantAndLogs();
     }
@@ -98,14 +110,14 @@ public class PlantDetailsActivity extends AppCompatActivity {
     private void loadPlantAndLogs(){
         Plant currentPlant = plantDao.getById(plantId);
         if (currentPlant == null) {
-            finish();
+            getParentFragmentManager().popBackStack();
             return;
         }
 
         tvName.setText(currentPlant.getName());
         tvLocation.setText(currentPlant.getLocation());
         tvInterval.setText(getString(R.string.label_watering_interval_days, currentPlant.getWateringIntervalDays()));
-        tvStatus.setText(currentPlant.getStatusText(this));
+        tvStatus.setText(currentPlant.getStatusText(requireContext()));
         pbMoisture.setProgress(currentPlant.getMoisturePercent());
 
         int daysLeft = currentPlant.getDaysLeft();
@@ -134,12 +146,12 @@ public class PlantDetailsActivity extends AppCompatActivity {
         long now = System.currentTimeMillis();
 
 
-        DbHelper.getInstance(this).runInTransaction(() -> {
+        DbHelper.getInstance(requireContext()).runInTransaction(() -> {
             careLogDao.insert(new CareLog(plantId, actionText, "", now));
         });
 
         etCareInput.setText("");
-        Toast.makeText(this, getString(R.string.toast_care_log_added), Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), getString(R.string.toast_care_log_added), Toast.LENGTH_SHORT).show();
         loadPlantAndLogs();
     }
 }
